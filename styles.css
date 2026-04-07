@@ -1,0 +1,156 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #e0e0e0;
+    background-color: #121212;
+}
+
+header {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 2px solid #4CAF50;
+}
+
+header h1 {
+    margin: 0;
+    color: #4CAF50;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 1rem;
+}
+
+nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #4CAF50;
+}
+
+.top-contact-button {
+    margin-top: 1rem;
+}
+
+.contact-button {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 0.5rem 0;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.contact-button:hover {
+    background-color: #45a049;
+    transform: translateY(-1px);
+}
+
+section {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #1e1e1e;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+#contact-details {
+    background-color: #161616;
+    text-align: center;
+    padding: 2rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    margin: 0 auto 1rem;
+}
+
+#contact-details h2 {
+    color: #4CAF50;
+    margin-bottom: 0.75rem;
+}
+
+#contact-details p {
+    margin: 0.5rem 0;
+}
+
+#contact-details a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+#home {
+    background-color: #2a2a2a;
+    text-align: center;
+}
+
+#home h2 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #4CAF50;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 1rem;
+}
+
+.service, .portfolio-item {
+    border: 1px solid #333;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 1rem;
+    color: #e0e0e0;
+}
+
+input, select, textarea {
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    background-color: #333;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    border-radius: 4px;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+footer {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    text-align: center;
+    padding: 1rem;
+    border-top: 2px solid #4CAF50;
+}
