@@ -5,38 +5,178 @@ body {
     padding: 0;
     color: #e0e0e0;
     background-color: #121212;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(220, 20, 60, 0.05) 0%, transparent 50%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 61,40 92,40 67,60 78,90 50,70 22,90 33,60 8,40 39,40" fill="%23DC143C" opacity="1"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 61,40 92,40 67,60 78,90 50,70 22,90 33,60 8,40 39,40" fill="%23002147" opacity="1"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 61,40 92,40 67,60 78,90 50,70 22,90 33,60 8,40 39,40" fill="%23ffffff" opacity="1"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect width="400" height="600" fill="%23002147"/><polygon points="200,300 220,360 280,360 230,400 250,460 200,420 150,460 170,400 120,360 180,360" fill="%23ffffff"/><rect x="400" y="0" width="600" height="300" fill="%23ffffff"/><rect x="400" y="300" width="600" height="300" fill="%23DC143C"/></svg>');
+    background-repeat: repeat, repeat, repeat, no-repeat;
+    background-size: 100px 100px, 140px 140px, 120px 120px, 500px 300px;
+    background-position: 10px 10px, 50px 50px, 30px 80px, right top;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 61,40 92,40 67,60 78,90 50,70 22,90 33,60 8,40 39,40" fill="%23DC143C"/></svg>');
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    background-position: 0 0;
+    opacity: 0.04;
 }
 
 header {
     background-color: #1e1e1e;
     color: #e0e0e0;
     padding: 1rem;
+    border-bottom: 3px solid #DC143C;
     text-align: center;
-    border-bottom: 2px solid #4CAF50;
+    position: relative;
+    z-index: 10;
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 61,40 92,40 67,60 78,90 50,70 22,90 33,60 8,40 39,40" fill="%23333333" opacity="0.4"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect width="300" height="600" fill="%23001a3d" opacity="0.15"/><polygon points="150,300 170,360 230,360 180,400 200,460 150,420 100,460 120,400 70,360 130,360" fill="%23ffffff" opacity="0.08"/><rect x="300" y="0" width="700" height="300" fill="%23ffffff" opacity="0.06"/><rect x="300" y="300" width="700" height="300" fill="%23cc0000" opacity="0.06"/></svg>');
+    background-size: 150px 150px, cover;
+    background-attachment: scroll, fixed;
+    background-position: 120px center, center;
+    background-repeat: no-repeat, no-repeat;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
 }
 
 header h1 {
     margin: 0;
-    color: #4CAF50;
+    color: #002147;
+    text-align: center;
+    font-size: 2.5rem;
+    padding: 1rem 1.5rem;
+    border: 3px solid #DC143C;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(220, 20, 60, 0.15) 0%, rgba(0, 33, 71, 0.1) 100%);
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-nav ul {
+.menu-wrapper {
+    position: absolute;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    z-index: 20;
+}
+
+.top-contact-button {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+#nav-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    background: #002147;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#nav-toggle:checked + .hamburger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+#nav-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+#nav-toggle:checked + .hamburger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.top-nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 1rem);
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    z-index: 10;
+}
+
+#nav-toggle:checked + .hamburger + .top-nav {
+    max-height: 240px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.top-nav ul {
     list-style: none;
-    padding: 0;
+    padding: 0.75rem 0;
+    margin: 0;
 }
 
-nav ul li {
-    display: inline;
-    margin: 0 1rem;
+.top-nav li {
+    margin: 0;
 }
 
-nav a {
+.top-nav a {
+    display: block;
+    padding: 0.75rem 1.5rem;
     color: #e0e0e0;
     text-decoration: none;
+    white-space: nowrap;
 }
 
-nav a:hover {
-    color: #4CAF50;
+.top-nav a:hover {
+    background: #262626;
+    color: #DC143C;
 }
 
 .top-contact-button {
@@ -45,7 +185,7 @@ nav a:hover {
 
 .contact-button {
     display: inline-block;
-    background-color: #4CAF50;
+    background-color: #DC143C;
     color: white;
     padding: 0.75rem 1.25rem;
     text-decoration: none;
@@ -55,7 +195,7 @@ nav a:hover {
 }
 
 .contact-button:hover {
-    background-color: #45a049;
+    background-color: #002147;
     transform: translateY(-1px);
 }
 
@@ -67,6 +207,8 @@ section {
     margin-bottom: 1rem;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 1;
 }
 
 #contact-details {
@@ -76,10 +218,12 @@ section {
     border: 1px solid #333;
     border-radius: 8px;
     margin: 0 auto 1rem;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect width="300" height="600" fill="%23001a3d" opacity="0.1"/><polygon points="150,300 170,360 230,360 180,400 200,460 150,420 100,460 120,400 70,360 130,360" fill="%23ffffff" opacity="0.06"/><rect x="300" y="0" width="700" height="300" fill="%23ffffff" opacity="0.04"/><rect x="300" y="300" width="700" height="300" fill="%23cc0000" opacity="0.04"/></svg>');
+    background-attachment: fixed;
 }
 
 #contact-details h2 {
-    color: #4CAF50;
+    color: #DC143C;
     margin-bottom: 0.75rem;
 }
 
@@ -100,17 +244,95 @@ section {
 #home h2 {
     font-size: 3rem;
     font-weight: bold;
-    color: #4CAF50;
+    color: #DC143C;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
     margin-bottom: 1rem;
 }
 
-.service, .portfolio-item {
-    border: 1px solid #333;
-    padding: 1rem;
-    margin: 1rem 0;
-    border-radius: 5px;
+#services {
+    background: linear-gradient(135deg, rgba(0, 33, 71, 0.06) 0%, rgba(220, 20, 60, 0.06) 100%);
+    border: 2px solid #002147;
+}
+
+#services h2 {
+    color: #DC143C;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #002147;
+}
+#pricing {
     background-color: #2a2a2a;
+    border: 2px solid #002147;
+}
+
+#pricing h2 {
+    color: #DC143C;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #ffffff;
+}
+
+#pricing p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #DC143C;
+    background: rgba(220, 20, 60, 0.05);
+    border-radius: 4px;
+}
+
+#pricing p:nth-child(even) {
+    border-left-color: #002147;
+    background: rgba(0, 33, 71, 0.05);
+}
+
+#pricing p:nth-child(odd) {
+    border-left-color: #DC143C;
+}
+
+.service, .portfolio-item {
+    border: 2px solid #002147;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    background-color: #2a2a2a;
+    box-shadow: 0 4px 12px rgba(220, 20, 60, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service::before, .portfolio-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #DC143C 0%, #002147 50%, #ffffff 100%);
+}
+
+.service:hover, .portfolio-item:hover {
+    border-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.service h3, .portfolio-item h3 {
+    color: #DC143C;
+    margin-top: 0;
+    padding-left: 1rem;
+}
+
+.service p, .portfolio-item p {
+    color: #e0e0e0;
+    padding-left: 1rem;
 }
 
 form {
@@ -135,7 +357,7 @@ input, select, textarea {
 button {
     margin-top: 1rem;
     padding: 0.5rem;
-    background-color: #4CAF50;
+    background-color: #DC143C;
     color: white;
     border: none;
     cursor: pointer;
@@ -144,7 +366,7 @@ button {
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: #002147;
 }
 
 footer {
@@ -152,5 +374,7 @@ footer {
     color: #e0e0e0;
     text-align: center;
     padding: 1rem;
-    border-top: 2px solid #4CAF50;
+    border-top: 3px solid #DC143C;
+    position: relative;
+    z-index: 1;
 }

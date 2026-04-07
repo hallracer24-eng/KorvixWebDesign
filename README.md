@@ -12,7 +12,7 @@ This is a simple static website showcasing web design services for new business 
 
 1. Open `index.html` in a web browser to view the website.
 2. Navigate through the sections using the menu.
-3. Fill out the quote request form to submit a request (currently shows an alert).
+3. Fill out the quote request form to submit a request. The form now sends quote requests to korvixweb.dhall@gmail.com using Formsubmit.co.
 
 ## Deployment
 

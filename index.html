@@ -8,16 +8,25 @@
 </head>
 <body>
     <header>
-        <h1>Korvix Web</h1>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Request Quote</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <h1>Korvix Web</h1>
+            <div class="menu-wrapper">
+                <input type="checkbox" id="nav-toggle">
+                <label for="nav-toggle" class="hamburger" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <nav class="top-nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Request Quote</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
         <div class="top-contact-button">
             <a href="#contact-details" class="contact-button">Contact</a>
         </div>
@@ -57,25 +66,13 @@
         <p>Perfect for networking and sharing contact information digitally.</p>
     </section>
 
-    <section id="portfolio">
-        <h2>Portfolio</h2>
-        <p>Check out some of the websites I've built for new business owners.</p>
-        <!-- Placeholder for portfolio items -->
-        <div class="portfolio-item">
-            <h3>Local Restaurant Website</h3>
-            <p>A clean, mobile-friendly site with menu and reservation system.</p>
-        </div>
-        <div class="portfolio-item">
-            <h3>Consulting Firm Landing Page</h3>
-            <p>Professional design highlighting services and contact information.</p>
-        </div>
-        <!-- Add more as needed -->
-    </section>
-
     <section id="contact">
         <h2>Request a Quote</h2>
         <p>Ready to get started? Fill out the form below to request a quote for your website.</p>
-        <form id="quoteForm">
+        <form id="quoteForm" action="https://formsubmit.co/korvixweb.dhall@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New quote request from Korvix Web">
+            <input type="hidden" name="_captcha" value="false">
+
             <label for="name">Name:</label>
             <input type="text" id="name" name="name" required>
 
@@ -103,13 +100,11 @@
     <section id="contact-details">
         <h2>Contact</h2>
         <p>Phone: <a href="tel:9405072104">940-507-2104</a></p>
-        <p>Email: <a href="mailto:hallracer24@gmail.com">hallracer24@gmail.com</a></p>
+        <p>Email: <a href="mailto:korvixweb.dhall@gmail.com">korvixweb.dhall@gmail.com</a></p>
     </section>
 
     <footer>
         <p>&copy; 2024 Korvix Web. All rights reserved.</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
